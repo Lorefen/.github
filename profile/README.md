@@ -1,28 +1,25 @@
-# NiLabs
+[![Ni Labs](https://raw.githubusercontent.com/NiLabs-Org/.github/main/profile/wordmark.svg)](https://www.nilabs.dev/)
 
-**Run robot foundation models on any robot chip.**
+Ni Labs is an open-source software company building tools for developers working on robotics and AI. We publish the code, tests and measurement methods together so other teams can reproduce our results.
 
-NiLabs builds an open-source inference engine for vision-language-action (VLA) models. Faster, lower power, real-time, and verified to keep task success.
+[Website](https://www.nilabs.dev/) · [How we work](https://www.nilabs.dev/manifesto) · [Contact](mailto:hello@nilabs.dev)
 
-## The problem
+## What we’re building
 
-Robotics is moving to large learned models such as OpenVLA, SmolVLA, π0 and GR00T. They are too slow and too power-hungry for the chips inside robots, so teams hand-optimize for weeks, tether robots to big GPUs, or ship jerky behavior.
+### [Grail](https://github.com/NiLabs-Org/grail) · Apache 2.0
 
-Robot inference is not chatbot serving. It runs at batch size 1, on fixed-length action chunks, against a hard clock: a model that emits *k* actions per call on a robot running at *f* Hz has *k / f* to produce the next chunk. At one action and 30 Hz, that is 33 ms, on every call.
+Can an AI model keep up with a robot’s control loop? A robot that needs a new action 30 times a second gives the model about 33 milliseconds per action. An average can hide the moments it falls behind.
 
-## What the engine will do
+Grail measures latency, energy use and missed deadlines on the hardware running the model. Its asynchronous runner can compute the next set of actions while the current set plays out.
 
-- Optimized code for each stage of a VLA: vision encoder, language backbone and action head
-- Asynchronous inference, so the robot keeps moving while the next action chunk is computed
-- Quantized model formats and a one-command converter from Hugging Face and LeRobot checkpoints
-- Published benchmarks for latency, control rate and power on every supported chip, reported next to task success
-
-## Status
-
-Pre-release. The first target is one open VLA on one chip, benchmarked against stock PyTorch with task success matched. Code, benchmarks and the method will be published here under Apache-2.0.
+[Read the quick start](https://github.com/NiLabs-Org/grail#quick-start) · [Explore the source](https://github.com/NiLabs-Org/grail/tree/main/src) · [Open issues](https://github.com/NiLabs-Org/grail/issues)
 
 ## Work with us
 
-We're looking for design partners: robot teams running VLAs onboard, and chip makers who want VLAs to run well on their silicon. Email [hello@nilabs.dev](mailto:hello@nilabs.dev).
+**Have hardware to test on?** Run `grail bench` or `grail compare` and share the JSON result with your power mode and clock settings. Measurements on new devices are especially useful.
 
-[nilabs.dev](https://www.nilabs.dev) · [Manifesto](https://www.nilabs.dev/manifesto) · [@NiLabs_org on X](https://x.com/NiLabs_org)
+**Want to contribute code?** Read the [contribution guide](https://github.com/NiLabs-Org/grail/blob/main/CONTRIBUTING.md) and [open an issue](https://github.com/NiLabs-Org/grail/issues/new/choose) to discuss larger changes.
+
+---
+
+[Ni Labs on X](https://x.com/NiLabs_org) · [Founder’s projects](https://natedemoss.dev/)
